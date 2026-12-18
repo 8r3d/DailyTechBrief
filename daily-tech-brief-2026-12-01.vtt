@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+This is the Daily Tech Brief for Tuesday, 1 December 2026.
+
+00:00:04.700 --> 00:00:09.525
+A free add-on brings Unreal Engine 5 MetaHumans into Blender with rigs intact.
+
+00:00:10.225 --> 00:00:16.700
+A new arXiv paper proposes a ray-tracing approach to fix wide-angle lens artifacts in 3D Gaussian Splatting.
+
+00:00:17.400 --> 00:00:21.875
+Ming-Image 0.2 Design continues to gain popularity on Hugging Face.
+
+00:00:22.575 --> 00:00:30.000
+Later, a closer look at PhysConvex, Ray tracing fixes 3DGS where wide-angle lenses break it, and MetaHuman for Blender.
+
+00:00:30.700 --> 00:00:50.225
+A free add-on for Blender allows users to import Unreal Engine 5 MetaHuman characters with their rigs intact. According to BlenderNation, the tool lifts these characters out of the Unreal-only workflow. This enables Blender users to animate and sculpt the models before sending them back to the engine, creating a bridge for teams whose art pipeline lives in Blender.
+
+00:00:50.925 --> 00:01:07.125
+Kuldeep Singh has built a procedural setup for creating layered, translucent 3D typography entirely in Blender's Geometry Nodes. According to BlenderNation, this approach keeps the lettering editable and animatable. It offers an alternative to hand-modeled text by using a procedural workflow.
+
+00:01:07.825 --> 00:01:28.500
+A new standalone Windows application called maxVFX Gen generates FX textures, flipbooks, and one-click fracture meshes. According to Real Time VFX, the tool was built by a VFX artist with approximately 20 years of experience in Unity and Unreal. It automates the resource-production half of FX work and drops into existing pipelines without requiring a plugin.
+
+00:01:29.200 --> 00:01:48.475
+A paper posted to arXiv in the graphics category proposes a ray-tracing route to address limitations in 3D Gaussian Splatting. The authors note that splatting's rasterizer is fast for novel-view synthesis but is poorly suited to wide-angle lenses. This ray-tracing option is presented as a solution for capture pipelines that shoot beyond narrow fields of view.
+
+00:01:49.175 --> 00:02:07.075
+A new optimizer called SHrank has been introduced for 3D Gaussian Splatting training. According to a paper on arXiv, the tool is memory-efficient and preserves scene representation and reconstruction quality. It offers a practical answer to the memory cost associated with training splats using full spherical-harmonic views.
+
+00:02:07.775 --> 00:02:24.050
+A paper on arXiv introduces PhysConvex, a method for physics-informed dynamic convex radiance fields. The work aims at deformable objects from video, where the 4D representation must preserve geometry and explain motion physically. The reconstruction is designed to hand off to simulation.
+
+00:02:24.750 --> 00:02:41.850
+A new framework called Hölder Dither enables real-time artistic dithering via generalized means. According to an arXiv paper, the system supports engraving, hatching, crosshatching, and pointillism-style effects. It serves as a drop-in alternative to plain blue noise for engines requiring a stylized, hand-drawn look.
+
+00:02:42.550 --> 00:02:57.275
+The Ming-Image 0.2 Design model continues to climb the Hugging Face trending list. It is a text-to-image model aimed at graphic design and in-image text rendering. Since its first feature on 27 November, six new fine-tunes and three quantized versions have appeared.
+
+00:02:57.975 --> 00:03:18.400
+In brief. A GitHub repository containing 454 procedural GLSL studies continues to grow, covering woven cloth, animal fur, glacial terrain, and atmospheric optics in GLSL ES 3.00. The MAGI-2 preview is back on the trending list for the open-weights image-to-video model, with one new fine-tune appearing and new discussions regarding performance in ComfyUI.
+
+00:03:18.400 --> 00:03:35.075
+Finally, the NariQ GGUF quantized build of Qwen3.8-27B for llama.cpp remains trending, with users reporting 3.0 bpw, 62 tok/s, and 179K context on an RTX 4090 with 24 GB of memory.
+
+00:03:35.775 --> 00:03:38.225
+Now, a closer look at today's top stories.
+
+00:03:38.925 --> 00:03:58.050
+PhysConvex is a new physics-informed dynamic convex field for video-based reconstruction, physical system identification, and simulation. According to the paper posted to arXiv, existing dynamic NeRF and Gaussian methods achieve strong view synthesis, yet their voxel or ellipsoidal primitives are primarily designed for appearance rendering.
+
+00:03:58.050 --> 00:04:15.775
+These methods are typically driven by centers or predefined particle bindings, which limits physically meaningful non-uniform deformation and sharp boundary evolution. PhysConvex addresses this by representing a dynamic object as material-space deformable convex primitives whose boundary is advected by physical dynamics.
+
+00:04:16.475 --> 00:04:36.550
+The system uses a boundary-driven convex structure that expresses non-uniform deformation and evolving active supports. This single element serves simultaneously as a rendering element, a deformation carrier, and a physical support where mass, elastic response, forces, and contacts are evaluated. The authors further introduce a mesh-free reduced-order convex simulator.
+
+00:04:36.550 --> 00:04:52.375
+In this simulator, neural skinning modes define physics-based deformation bases directly over deformable convex supports. Experiments show improved dynamic and physical reconstruction, efficiency, future prediction, and generalization to changed materials, forces, and boundary conditions.
+
+00:04:53.075 --> 00:05:14.625
+A new paper posted to arXiv presents a Gaussian ray tracer that matches the performance of the original 3D Gaussian Splatting method. The authors note that while splatting rasterization is fast, it is poorly suited to wide-angle lenses. Previous Gaussian ray tracing methods were slower, which led prior work to adapt rasterization instead. This new approach supports arbitrary camera models and lens distortion functions.
+
+00:05:15.325 --> 00:05:37.175
+According to the paper, the generic method surpasses state-of-the-art rasterizers on wide-angle fisheye benchmarks. It also outperforms omnidirectional methods by training directly on unstitched dual-fisheye inputs. The authors find that accounting for non-central parallax can substantially improve reconstruction in scenes with near-field occluders. To demonstrate this, they introduce a new dataset of seven circular fisheye scenes.
+
+00:05:37.175 --> 00:05:45.825
+The paper concludes that ray tracing is a practical solution for wide-angle Gaussian reconstruction, with all code and data set to be released upon publication.
+
+00:05:46.525 --> 00:06:10.525
+MetaHuman for Blender is a free, open-source add-on that allows users to import Unreal Engine 5 MetaHumans into Blender with their rigs intact. According to its GitHub page, the tool enables artists to animate, sculpt, and edit characters before sending them back to the engine. The full MetaHuman face rig runs live inside Blender, meaning that when a control is moved on the face board, the face reacts exactly as it would in Unreal, including wrinkle maps that deepen and fade.
+
+00:06:10.525 --> 00:06:14.750
+The developer states that what is seen in Blender is what is received in Unreal.
+
+00:06:15.450 --> 00:06:36.125
+The add-on includes several tools for character assembly, face rigging, and grooming. Users can pick a character from a gallery, reshape the face at rest using Blender brushes, and fix corrective poses for shoulders and knees. It also features a groom exporter for hair and a one-click export function that sends the DNA, character FBX, and face animation back to Unreal via a ready-made script.
+
+00:06:36.125 --> 00:06:52.375
+The project requires Blender 4.2 or newer and MetaHumans exported from MetaHuman Creator using Unreal Engine 5.6 or newer. It is distributed under the GPL-3.0-or-later licence and is an independent project not affiliated with Epic Games or the Blender Foundation.
+
+00:06:53.075 --> 00:07:09.675
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+

@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:22.250
+This is the Daily Tech Brief for Wednesday, 2 December 2026. Blender 5.3 has shipped, bringing updated splatting capabilities to the DCC tool. World Labs has retired the Marble project, while an open stack for 4D splatting has also emerged. Flo-Dynamics, a new node-based multiphysics add-on, is now available for Blender. Later, a closer look at the November splatting roundup and the Flo-Dynamics add-on.
+
+00:00:22.950 --> 00:00:38.600
+Blender 5.3 has shipped, marking a key update for the digital content creation tool. According to the Radiance Fields roundup, this release is the primary focus of the month's splatting scene. The update lands directly in a working pipeline, distinguishing it from other recent developments in the field.
+
+00:00:39.300 --> 00:00:53.925
+World Labs has retired the Marble project. This decision is part of a broader shift in the splatting ecosystem, where 4D capabilities are also gaining an open stack. The retirement of Marble signals a consolidation of resources in the 3D Gaussian Splatting space.
+
+00:00:54.625 --> 00:01:14.300
+A new node-based multiphysics add-on called Flo-Dynamics is now available for Blender. It brings GPU-powered simulation for fire, water, sand, cloth, and rigid bodies into the software as a node-based framework. CG Channel describes the tool as production-proven for serious VFX work, offering a new option to weigh against existing simulation setups in Blender.
+
+00:01:15.000 --> 00:01:35.100
+A paper posted to arXiv introduces QUADify, a tool that turns images into quad meshes with materials. It extracts quad-based meshes with pixel-level detail directly from images. The tool aims to solve the issue of irregular triangle soup, which often prevents reconstructed meshes from entering a game pipeline, offering an alternative to generative image-to-mesh routes.
+
+00:01:35.800 --> 00:01:54.750
+Another paper on arXiv presents Geometry Gaussians, which decouples color and geometry in 3D Gaussian Splatting. This allows a surface to be moved without dragging its visual appearance. The method addresses the entanglement of look and shape that makes Gaussian assets difficult to reuse, serving as a geometry-side counterpart to the binding approach seen in G-Skin.
+
+00:01:55.450 --> 00:02:13.925
+Kaz Chang has detailed two hologram effects built procedurally in Unity URP using Shader Graph. The demonstration shows a customizable real-time VFX approach within a light pipeline. This serves as a practical counterpoint to high-end engine effects, illustrating the capabilities of procedural techniques in lighter rendering environments.
+
+00:02:14.625 --> 00:02:33.225
+A new approach to image generation, described as code as an image-generation paradigm, has been detailed in a paper on arXiv. The model writes a program to produce the image instead of generating pixels directly. The paper includes benchmarks, baselines, and improved rewards for this method, which is noted for slotting more naturally into a graphics pipeline.
+
+00:02:33.925 --> 00:02:51.575
+A technique called CLASP has been introduced for adding new concepts to diffusion models without dropping existing ones. A single hypernetwork emits spatially placed low-rank adapters for continual personalization of text-to-image models. This targets the forgetting problem that occurs when stacks of LoRAs are used to learn concepts in sequence.
+
+00:02:52.275 --> 00:03:15.750
+In brief. A free Blender add-on called DLSS 5 Linker allows users to preview NVIDIA's neural rendering live in the viewport and final renders. Baidu's Unlimited-SVG, an open vision-language model based on DeepSeek-VL-v2, has passed 1k stars on Hugging Face, offering local image understanding for asset and texture review. Astral's type checker for Python, ty, has reached version 1.0 and is now recommended for production use.
+
+00:03:15.750 --> 00:03:24.950
+Finally, Capcom's RE Engine team has discussed driving Dragon's Dogma 2 and tuning it for Switch 2, highlighting how the engine powers dynamic snow and smarter Pawns.
+
+00:03:25.650 --> 00:03:28.100
+Now, a closer look at today's top stories.
+
+00:03:28.800 --> 00:03:47.325
+Blender 5.3 ships with native Gaussian splat support, a milestone for the 3D pipeline. According to the source, the feature merged in September and has been in alpha, beta and release candidate builds since. The stable release imports splats from PLY, SPZ, USD and glTF and renders them in Workbench, EEVEE and Cycles.
+
+00:03:47.325 --> 00:04:05.100
+Blender stores a splat as a point cloud with a new type option, and Geometry Nodes gains a Set Point Cloud Type node and an Import SPZ node. However, native splat export is not supported yet. The add-on scene reorganized around it within days, with tools like Splat Stage and Splat Studio adding cropping and relighting capabilities.
+
+00:04:05.800 --> 00:04:26.550
+In contrast, World Labs will discontinue Marble and the Marble API on January 8, 2027. New accounts are already closed, and plan changes end December 8. After January 8, worlds cannot be created, opened or downloaded, and API requests will fail. World files stay at their direct links until February 28, 2027, before account content is deleted.
+
+00:04:26.550 --> 00:04:41.150
+Unused top-up and API credits will be refunded, but monthly plan fees will not. World Labs is pointing users to Atlas, which opened to everyone in mid-November with four tools including Viewfinder and Chisel, and a developer API that outputs SPZ splats.
+
+00:04:41.850 --> 00:05:05.500
+Meanwhile, 4D splatting gains an open stack. Open4DGS, from Arizona State University, turns footage from consumer multi-camera rigs into 4D splat sequences. It replaces hardware genlock with a sub-frame sync, lowering the barrier for dynamic splat creation. This development addresses the previous limitation where dynamic splats were largely a black box for a handful of companies due to expensive capture rigs and private formats.
+
+00:05:06.200 --> 00:05:28.400
+Flo-Dynamics is a new node-based simulation framework for Blender, developed by 3D artist Theodor Flo-Groeneboom. According to 80 Level, the tool brings GPU-powered simulations for fire, water, sand, cloth, and rigid bodies into the software. It originated as an in-house tool for production work at Rebel Unit, handling major film franchises including Star Wars and Marvel, before being released for a wider audience.
+
+00:05:28.400 --> 00:05:44.950
+The system allows artists to manage particles, liquids, smoke, and destruction within a single graph. All simulations share the same points and attributes, enabling users to build effects once, control them with data, and preview them live in the viewport. Results can be exported to USD and OpenVDB.
+
+00:05:45.650 --> 00:06:07.425
+The framework runs simulations on the GPU in a separate process, allowing parameters to be tweaked with real-time updates without slowing down Blender. It includes over 160 ready-made setups and various solvers for granular materials, cloth, soft bodies, liquids, and rigid-body destruction. Hardware requirements include an NVIDIA GPU, a 64-bit Windows or Linux system, and Blender 5.2 or later.
+
+00:06:07.425 --> 00:06:21.350
+The tool is available as a one-time purchase. A free demo is also provided, which includes every node, solver, and example without size limits. However, the demo cannot bake to USD or OpenVDB, and its outputs contain geometry only.
+
+00:06:22.050 --> 00:06:38.650
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+

@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.300
+This is the Daily Tech Brief for Monday, 30 November.
+
+00:00:04.000 --> 00:00:08.650
+A new Slang-based trainer for Gaussian Splatting promises cross-vendor compatibility.
+
+00:00:09.350 --> 00:00:14.575
+A paper on arXiv details a pipeline for generating watertight meshes directly from images.
+
+00:00:15.275 --> 00:00:19.575
+Blender Studio has released the production file for the 5.3 splash screen.
+
+00:00:20.275 --> 00:00:24.800
+Later, a closer look at EA's perf-gs, GTR-Mesh, and the OVERGROWN file.
+
+00:00:25.500 --> 00:00:39.450
+A differentiable Gaussian Splatting trainer written in Slang rather than CUDA has been released on GitHub. According to its GitHub page, the tool is cross-vendor and trains in seconds. It offers a leaner alternative to the usual Python and CUDA toolchain.
+
+00:00:40.150 --> 00:00:57.650
+A paper posted to arXiv describes GTR-Mesh, a fully differentiable pipeline for 3D reconstruction. The system directly reconstructs watertight, adaptive, and textured triangle meshes of unbounded scenes from multiview images. The output is ready for a game pipeline without an intermediate representation.
+
+00:00:58.350 --> 00:01:12.275
+Blender Studio has opened the OVERGROWN file behind the 5.3 splash screen. According to BlenderNation, the production file is downloadable under a CC-BY license. Users can examine the gouache shader, fur setup, painterly shadows, and compositing.
+
+00:01:12.975 --> 00:01:28.525
+A paper on Hugging Face Daily Papers introduces MaLiang, a system for rendering playable game worlds. The method splits playable video generation between a simulator that updates game state and a video model that renders it. It conditions on proxy footage such as low-poly renders.
+
+00:01:29.225 --> 00:01:42.300
+SouthernShotty has released a free tool for 2D face animation in Blender. According to 80 Level, the tool creates expressive animations without rigging required. It serves as the 2D-side counterpart to recent 3D generation work.
+
+00:01:43.000 --> 00:01:57.100
+A paper on arXiv introduces parameterized word gizmos for text-to-image models. These reusable gizmos make visual choices left unspecified by a prompt explorable. The technique allows for iterating on asset looks instead of re-rolling prompts.
+
+00:01:57.800 --> 00:02:14.275
+Crucible has continued to grow on GitHub. According to its GitHub page, the repository has climbed from 681 stars on 16 November to 1094 stars. The newest release, vegetation-scans-1.0.0, adds CC0 scanned bark and leaf cards for recipe trees.
+
+00:02:14.975 --> 00:02:28.875
+Oleg Mendelson has published a behind-the-scenes write-up on a helicopter takeoff shot. According to 80 Level, the article covers the smoke simulation behind the cinematic shot. It serves as a practical reference for moving volumetrics into production.
+
+00:02:29.575 --> 00:02:53.475
+In brief. Nemotron-Labs-Image-30B-A3B continues to climb on Hugging Face Trending, with two quantized and two fine-tuned derivatives appearing since 26 November. Simon Willison notes that second-half-2026 frontier LLMs are good enough that code-driven illustrations now beat dedicated image models. A report on Hacker News says 2400 victims were affected by hidden malware in GGUF models distributed through Hugging Face.
+
+00:02:53.475 --> 00:02:59.650
+A paper on arXiv presents ICAD, a search-based approach that recovers a CAD program from a triangle mesh.
+
+00:03:00.350 --> 00:03:02.800
+Now, a closer look at today's top stories.
+
+00:03:03.500 --> 00:03:28.150
+Electronic Arts has released perf-gs, a differentiable Gaussian Splatting trainer written in Slang rather than CUDA. According to its GitHub page, the tool is designed to be cross-vendor, dependency-free, and low-memory, removing the need for PyTorch or specific NVIDIA drivers. It operates on Vulkan or D3D12, allowing users to train 3DGS models from a folder of photos or an existing COLMAP scene using a standalone application or command line interface.
+
+00:03:28.850 --> 00:03:34.425
+The project claims to be the fastest open-source 3DGS trainer as of November 2026.
+
+00:03:34.425 --> 00:03:56.875
+On an RTX 4090, the Ultrafast preset averages 27.13 dB in 10.51 s, while the Balanced preset achieves 27.40 dB in 15.91 s. The Quality preset runs in 22.68 s, and Quality+ takes 122.66 s. These results outperform LiteGS, SAD-GS, and FastGS in speed with competitive reconstruction quality.
+
+00:03:56.875 --> 00:04:05.275
+VRAM usage is notably low, with the Balanced preset using down to 2.80 GiB on a 6 GB RTX 4050 Laptop GPU.
+
+00:04:05.975 --> 00:04:30.400
+The software requires Python 3.10 or higher and has been tested on Windows 11 and macOS with Apple M2 chips via MoltenVK. Linux support is not yet verified. The system uses 64-bit integer atomics when supported by Vulkan or D3D12, falling back to 32-bit fixed-point accumulators on hardware like the Apple M2. Users can select from four presets, with Balanced serving as the default option for headless training or GUI usage.
+
+00:04:31.100 --> 00:04:54.175
+A paper posted to arXiv presents GTR-Mesh, a fully differentiable pipeline for reconstructing watertight, textured triangle meshes from multiview images. The system is designed to produce output ready for game pipelines, bypassing intermediate representations. According to the authors, the method works by tetrahedralizing a point-based SDF representation and using multiple implicit surfaces to drive shape and appearance optimization.
+
+00:04:54.175 --> 00:05:15.750
+A novel differentiable triangle rasterizer with analytic anti-aliasing renders these surfaces, which are then progressively collapsed into a single opaque, watertight surface free of self-intersections. Gradient-driven refinement adds geometry only where the scene demands it, while a volumetric multi-resolution hash grid models appearance by decoupling view-independent color details from geometric resolution.
+
+00:05:15.750 --> 00:05:37.425
+After optimization, this grid is baked into a 2D texture atlas, resulting in textured meshes in a shared-vertex representation. The paper claims that GTR-Mesh represents scenes with up to 3.7 times fewer vertices than other watertight mesh reconstruction methods. It also states that the approach achieves higher quality and rendering speed in novel view synthesis compared to existing methods.
+
+00:05:38.125 --> 00:05:58.725
+Blender Studio has released the production file behind the Blender 5.3 splash screen, taken from the OVERGROWN trailer. According to the studio, the file is available for download under a CC-BY license. It is a simplified version of a production scene, designed to offer a look behind the scenes of how the studio builds its splash art. The file is 321.4 MB in size.
+
+00:05:59.425 --> 00:06:21.125
+The file contains several specific setups for users to explore. These include a gouache shader node group for painterly normal faceting, which allows control over strength, scale, and texture additions like scratches and blobs. It also features Geometry Nodes for character shading and fur, including the node tree for a character named Hedgehog. The compositing setup splits the scene into render passes with Kuwahara filtering.
+
+00:06:21.125 --> 00:06:35.425
+A Painterly Defocus node group uses the new Camera Info node for custom depth of field, while Nathan Vegdahl’s Toney node handles color management instead of AgX. The file also demonstrates how brush stroke outlines produce painterly shadows in a production scene.
+
+00:06:36.125 --> 00:06:52.725
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+

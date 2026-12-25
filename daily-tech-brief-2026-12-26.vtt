@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:21.500
+Hey, welcome to the Daily Tech Brief. It is Saturday, 26 December 2026. Today we are looking at a new C++ engine that runs MiniMax-H3 significantly faster than ComfyUI, Nvidia open-sourcing a code-to-video agent for Blender, and a browser-based renderer that handles whole worlds as Gaussian splats. We will spend more time on those three at the end, but let's start with the main stories.
+
+00:00:22.200 --> 00:00:45.900
+First up, there is a new project called Tela. According to its GitHub page, it is a C++20 and CUDA engine that streams MiniMax-H3 in 3 GB of VRAM. It claims to run 81% faster than ComfyUI on bare metal. It outputs native 4 to 16 MP stills and supports FL2VA and decoder-free pi-H3 1.5. This is interesting because many of us run generation passes through ComfyUI, which can be a bottleneck.
+
+00:00:45.900 --> 00:00:56.700
+If you are doing local gen-media work, this could be a concrete speed path. Picture using it to generate high-res textures or background plates for your game assets without waiting for the usual pipeline overhead.
+
+00:00:57.400 --> 00:01:20.225
+Next, Nvidia has open-sourced nano-code2video. The Decoder reports that this is a code-to-video agent from the Nanolize team. It builds editable 3D scenes directly in Blender. The summary notes that a rally racing demo with tire physics took 515 agents to build. This matters because it bridges the gap between code generation and actual 3D scene construction. It is a pipeline to watch for procedural scene and animation work.
+
+00:01:20.225 --> 00:01:29.150
+You could potentially use this to generate complex, physics-based environments for testing or as a starting point for level design, rather than building every asset by hand.
+
+00:01:29.850 --> 00:01:52.625
+Then there is mote. According to its GitHub page, it is a browser-based renderer that draws entire worlds as Gaussian splats straight from a density field. It offers a lighter-weight, mesh-free alternative to traditional scene pipelines. Gaussian splatting is a technique that represents scenes as clouds of points rather than polygons, which can be very efficient for certain views. This could be useful for quick previews or interactive demos where you do not need a full mesh.
+
+00:01:52.625 --> 00:02:00.200
+Think about using it for archviz or product visualization where you want a fast, interactive look without the heavy geometry of a game engine.
+
+00:02:00.900 --> 00:02:22.750
+A paper posted to HF Daily Papers is titled From Parts to Sim. It proposes bottom-up autoregressive generation of 3D assets. The key point is that it outputs assets that are already sim-ready. This closes the gap where most generated 3D objects stay static and cannot be dropped into physics or embodied-learning pipelines. If you are working on simulations or AI training data, this is a direction to watch.
+
+00:02:22.750 --> 00:02:30.275
+Once this lands in a tool, it could mean generating objects that are immediately usable in your physics engine, saving you the manual cleanup step.
+
+00:02:30.975 --> 00:02:54.425
+Kenan Proffitt has published a starter guide on BlenderNation. It is about rigging Grease Pencil characters in Blender. The guide covers how to rig a 2D character and prepare it for animation. This is the practical 2D to 3D bridge for character work. If you are experimenting with 2D characters in a 3D space, this is a good resource. It could help you create stylized characters for indie games or animated shorts without the full weight of a traditional 3D rig.
+
+00:02:55.125 --> 00:03:14.600
+Finally, a paper on arXiv cs.CV is titled SpecGS. It addresses memory-efficient large-scale Gaussian splatting. It couples frequency and spatial support to make the technique more efficient for large-scale urban scenes. The problem is that the inherent cost of 3DGS makes big reconstructions hard. This is relevant if you are working on city-scale environments.
+
+00:03:14.600 --> 00:03:21.525
+It could allow you to handle larger scenes with the same hardware, which is useful for open-world games or detailed archviz projects.
+
+00:03:22.225 --> 00:03:45.450
+In brief, there is a paper on arXiv cs.CV called DIP-GS that uses a deep image prior to recover Gaussian splatting from sparse views. Also, SpectraSim on arXiv cs.GR models how modern GPUs split ray tracing between shaders and fixed-function traversal. And there is Open Maker on GitHub, a free, open-source text-to-CAD tool for 3D printing that runs locally on your Mac or Windows PC through Claude Code, Codex or Cursor.
+
+00:03:46.150 --> 00:03:49.900
+Okay, time to slow down and take a closer look at a couple of these.
+
+00:03:50.600 --> 00:04:13.850
+Tela is a new bare-metal C++20 and CUDA inference engine that claims to run MiniMax-H3 81% faster than ComfyUI. According to its GitHub page, it streams the model in just 3 GB of VRAM and outputs native 4 to 16 MP stills. It supports FL2VA and decoder-free pi-H3 1.5, offering a concrete speed path for local generation passes that currently rely on Python node graphs.
+
+00:04:13.850 --> 00:04:36.050
+The project is in beta, so expect bugs, but it is workable. It supports NVIDIA RTX 20 through 50 series GPUs, though you need to build from source for Turing or T4 cards. Commercial use is free under 1M in revenue, but production use above that requires a licensing call. Users on the page report specific benchmarks, like 1.02 s DiT for masked inpainting on an RTX 4090.
+
+00:04:36.050 --> 00:04:56.875
+It also includes native 2D and 3D upscaling with RelayVSR and SeedVR2, which are significantly faster than their ComfyUI counterparts. The engine uses zero-spill CUDA kernels and supports INT4 and NVFP4 weights for efficiency. It ships with a CLI, an OpenAI-compatible HTTP server, and thin ComfyUI nodes for those who want to bridge the gap.
+
+00:04:56.875 --> 00:05:08.600
+The focus is on predictable CLI flags and a task-based agent skill, moving away from dragging wires by hand. This is a direction to watch for anyone tired of Python overhead in real-time graphics pipelines.
+
+00:05:09.300 --> 00:05:33.800
+Nvidia just open-sourced nano-code2video, a tool that turns code into editable 3D scenes in Blender. According to the team, their rally racing demo featured a car built down to the chassis, simulated tire physics, and even muddy water being wiped off the windshield. They paired this agent harness with the publicly available GPT-6.3 Astra model. Chen notes the result is on par with the rally scene OpenAI showed when it unveiled GPT-Ada, a model it hasn't released yet.
+
+00:05:33.800 --> 00:05:50.875
+However, the cost is steep. Producing that video took 515 agents running for 33 hours. Together, they consumed 6.28 billion tokens at a cost of $4,518.60. A new, always-on nano-skill aims to cut that overhead from the very first line of code.
+
+00:05:50.875 --> 00:06:13.650
+Chen says that with GPT-6.3 Astra, the skill cuts token costs by 69 percent, actual spending by 53 percent, and the amount of code by 51 percent without sacrificing video quality. The agent grew out of Nanolize, an Nvidia framework that uses AI agents to rewrite bloated code to save tokens. Rather than trimming code after the fact, the new nano-skill has agents write it as lean as possible from the start.
+
+00:06:13.650 --> 00:06:17.125
+The team has open-sourced both the skill and the code on GitHub.
+
+00:06:17.825 --> 00:06:39.675
+So, how does this fit into your workflow? It is a pipeline to watch for procedural scene and animation work. Picture using it for a quick level blockout. You could generate a base environment from a script, then tweak the meshes in Blender. Or maybe you use it for a VFX pass, where you need specific physical simulations like the tire physics mentioned in the demo. Since it outputs editable scenes, you are not stuck with a flat video. You get actual assets.
+
+00:06:39.675 --> 00:06:49.700
+Just keep in mind the token usage. Even with the nano-skill reducing costs, running hundreds of agents is not cheap. But for generating complex, code-driven scenes, it is worth a look.
+
+00:06:50.400 --> 00:07:12.225
+Let's look at mote, a WebGPU engine that renders entire worlds as Gaussian splats generated directly from a density field. According to its GitHub page, it is written in TypeScript and WGSL with no engine framework, meaning there are no triangles for the ground and no sorting. The big shift here is that splats are made on the graphics card from the defining field at the moment they are needed, rather than being captured and trained beforehand.
+
+00:07:12.225 --> 00:07:31.900
+This allows a planet the size of the Earth, with a 6,371 km radius, to be rendered in 29 levels, ranging from 60,000 km away down to grit 1.4 mm in radius. The system uses compute shaders to decide which bricks exist and draws them using a nearest-wins atomic operation, avoiding the need for traditional sorting passes.
+
+00:07:31.900 --> 00:07:38.825
+It also handles lighting per pixel using nested charts for shadows and sky light, with a day cycle that lasts 24 minutes.
+
+00:07:39.525 --> 00:08:02.525
+The project requires desktop Chrome or Edge 157 or newer, plus a GPU that meets WebGPU requirements, so phones and other browsers are out for now. Performance on an RTX 3080 is reported at about 3 ms per frame at 1920 x 1080 when standing still, rising to 5 to 6 ms during flight. While the main branch focuses on plain ground, a community branch by Ava adds features like open sea, forests, and clouds.
+
+00:08:02.525 --> 00:08:25.700
+Since this is a browser-based renderer for procedural terrain, you could picture using it as a lightweight level blockout tool. Imagine a developer quickly generating a vast, unoptimized terrain mesh in the browser to test lighting and scale without building a full DCC scene. Alternatively, it could serve as a VFX pass for a cinematic, where you fly from orbit down to a specific prop, using the automatic level-of-detail to keep the frame rate high while the camera moves.
+
+00:08:26.400 --> 00:08:43.000
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+

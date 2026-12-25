@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.725
+Hey, welcome back to the Daily Tech Brief. It is Thursday, 3 December 2026. Today we have a text-to-3D coder that runs locally, a Rust rewrite of a photogrammetry staple, and a browser-based lighting toolkit. We will take a closer look at those three at the end, so stick around.
+
+00:00:16.425 --> 00:00:37.975
+First up, there is a new model on Hugging Face Trending called Inkling-2-Mini-3D-Coder. It is a LoRA fine-tune of Inkling-2-Mini, available as GGUF, and it generates Three.js 3D code. According to the trending list, it is the only one of several Inkling-2-Mini derivatives aimed specifically at 3D. This is basically a text-to-3D path for prototyping scenes without opening a DCC.
+
+00:00:37.975 --> 00:00:54.300
+For us, this is interesting because it skips the meshing step entirely and gives you code. You could use this to quickly block out a level or test a shader concept in a web viewer before committing to a full asset pipeline. It is a lightweight way to get a visual result from a text prompt, which is handy for rapid iteration.
+
+00:00:55.000 --> 00:01:16.875
+Next, openMVG has gotten a Rust rewrite. This is a port of the openMVG Structure-from-Motion toolkit, which is the low-level multi-view geometry that underpins photogrammetry and 3DGS initialization. The new version brings the performance and dependency story of a native Rust build. If you have used openMVG before, you know it is the engine behind a lot of the geometry extraction in 3D workflows.
+
+00:01:16.875 --> 00:01:32.625
+This rewrite means it should be faster and easier to integrate into modern C++ or Rust-based pipelines. It is a solid update for anyone building their own photogrammetry or 3D Gaussian Splatting initialization tools, as it removes some of the friction of the older C++ dependencies.
+
+00:01:33.325 --> 00:01:54.425
+Over on Hugging Face, there is a LoRA for style transfer that works with minimax-h3 image-to-video and video-to-video generation. It is tagged for diffusers and ComfyUI. This allows you to apply a consistent style to generated clips without retraining the base model. Style consistency in video generation has always been a pain, often leading to flickering or inconsistent looks between frames.
+
+00:01:54.425 --> 00:02:09.850
+This LoRA offers a way to lock in a specific aesthetic, which is useful for creating stylized cinematics or marketing assets. If you are working on a project that needs a specific visual identity across multiple generated clips, this could save you a lot of manual cleanup in post-production.
+
+00:02:10.550 --> 00:02:34.275
+SHAPER is a free procedural lighting and texturing toolkit that runs entirely in the browser. According to 80 Level, because it runs in the browser, it is easy to hand to artists who do not have a full DCC setup. It also doubles as a quick procedural reference when you need to test a lighting or texturing idea without opening a project. This is great for quick experiments or for collaborating with artists who might not have access to high-end hardware or software licenses.
+
+00:02:34.275 --> 00:02:43.800
+You could use it to prototype a lighting setup for a scene or to test a texture blend mode before implementing it in your engine. It is a low-friction way to explore procedural ideas.
+
+00:02:44.500 --> 00:03:06.725
+BlenderNation has shared UniEdge Remesher, a Geometry Nodes setup for uniform vertex density. It produces uniform vertex density across a mesh, giving a clean, predictable base for procedural workflows and downstream retopo. Retopology is often tedious and time-consuming, especially when you need a clean mesh for animation or simulation. This tool automates that step, ensuring your mesh has consistent vertex spacing.
+
+00:03:06.725 --> 00:03:19.475
+It is particularly useful for creating base meshes that will be used in procedural generation or for preparing assets for 3D printing. It saves you from having to manually adjust vertex density across large or complex meshes.
+
+00:03:20.175 --> 00:03:42.350
+A paper posted to arXiv under cs.GR introduces HoliLight, which unifies lighting understanding, environment-map estimation, and relighting. Instead of treating these as three separate problems, HoliLight solves them in one framework. This is relevant to anyone automating relighting or extracting environment maps from images. Traditionally, you might need different tools for each of these tasks, which can lead to inconsistencies.
+
+00:03:42.350 --> 00:03:54.575
+By unifying them, HoliLight could streamline the process of taking a single image and generating a fully relightable scene. This is a direction to watch for automating lighting setups in game engines or film pre-visualization.
+
+00:03:55.275 --> 00:04:19.250
+Finally, Microsoft is removing the initial approval step for game submissions and letting you convert retail consoles into devkits. According to GamesIndustry.biz, this shortens the loop from build to real-hardware testing for anyone shipping to the platform. This is a significant change for developers, as it reduces the friction between development and testing on actual hardware. It means you can iterate faster and catch platform-specific issues earlier in the development cycle.
+
+00:04:19.250 --> 00:04:25.500
+For indie developers, this could make it easier to get their games on Xbox without waiting for lengthy approval processes.
+
+00:04:26.200 --> 00:04:49.750
+In brief, GARD-GS distills laser-scanned point clouds into Gaussian Splatting, closing the gap between centimeter-accurate geometry and visual quality. Theodore Daley has shown off a custom smear-and-streak motion blur for a painterly car chase, which is a useful reference for cinematic blur in stylized scenes. VISTA-CAD turns text and images into verified parametric CAD, using deterministic verification to catch geometric errors.
+
+00:04:49.750 --> 00:05:05.950
+There is also a paper on agents that learn to articulate static 3D Gaussian Splatting assets, making them controllable without a hand-built rig. Lastly, Itch.io is launching its first games-and-demos festival in the gap left by the cancelled Steam Next Fest, offering a way for small teams to get playtesters.
+
+00:05:06.650 --> 00:05:10.400
+Okay, time to slow down and take a closer look at a couple of these.
+
+00:05:11.100 --> 00:05:35.075
+Inkling 2 Mini-3D-Coder is a LoRA fine-tune of Inkling 2 Mini that generates interactive Three.js scenes from text. According to its project page, this is an early preview available as a GGUF file. It works by taking a scene description and writing a standalone HTML file that you can open in a browser. The main benefit is efficiency. The author reports that the fine-tune uses roughly 34 to 86 percent fewer output tokens in their tests.
+
+00:05:35.075 --> 00:05:57.675
+Specifically, it averaged 34.7 percent fewer tokens across 19 scenes, with the strongest result using 86.8 percent fewer. This matters because the base model often hit the 64K context limit, but the fine-tune finished the HTML within that budget more reliably. The author notes that proportions held up better in the LoRA runs, with clearer framing for objects like a red panda or the stairs in a house.
+
+00:05:58.375 --> 00:06:21.875
+This is aimed at people who want to prototype 3D scenes without opening a DCC. The source mentions that the experiment started because Thinking Machines Lab offered free LoRA fine-tuning on Tinker. The output is a static HTML file, so it is not a runtime engine, but it is great for quick visual checks. Picture using this for a level blockout. You describe a small environment, generate the HTML, and open it to check the layout and scale before committing to a full pipeline.
+
+00:06:21.875 --> 00:06:38.150
+Or think of a prop pipeline where you need a quick reference for how a complex object looks in space. You could generate a simple interactive view to test camera angles. Just remember it is a preview, and the quality depends on the prompt. It is a neat way to iterate on scene composition without writing code by hand.
+
+00:06:38.850 --> 00:06:60.000
+There is a new Rust-native rewrite of the openMVG Structure-from-Motion toolkit, and according to its GitHub page, it offers the performance and dependency story of a native Rust build. It recovers camera positions and a 3D point cloud from photos, which is the low-level geometry that usually underpins photogrammetry and 3D Gaussian Splatting initialization. The big selling point here is determinism.
+
+00:06:60.000 --> 00:07:23.750
+The source says that if you use the same images and seed, you get the same reconstruction at every thread count. That is a huge deal for reproducibility, especially if you are trying to debug a pipeline or compare results across different machines. It also runs memory safe, meaning every library crate forbids unsafe code, and the default build has no native dependency. You can use it from Python, the command line, or directly as a Rust library, with exports to PLY and COLMAP.
+
+00:07:24.450 --> 00:07:47.450
+It supports both Incremental and Global SfM, so you can add images one at a time or solve all poses at once. The project is dual-licensed under MIT and Apache-2.0, and it includes a reproducibility contract that defines what identical scientific output means. For those who want to dig in, the documentation is structured in pipeline order, starting with the umbrella crate and moving through core, features, geometry, and the SfM engines.
+
+00:07:47.450 --> 00:08:10.000
+There is also an optional Rerun visualization adapter, though that is built separately. So, how could you actually put this to work? Picture using it for a prop pipeline where you need a consistent, deterministic point cloud from a set of photos to initialize a 3DGS model. Or, imagine a level blockout scenario where you capture a real-world space and use the Global SfM engine to get a precise, reproducible camera layout for your scene.
+
+00:08:10.000 --> 00:08:18.875
+These are just ideas, but the deterministic nature makes it a strong candidate for any workflow where you need to trust that your data is exactly the same every time you run it.
+
+00:08:19.575 --> 00:08:43.050
+SHAPER is a free procedural lighting and texturing toolkit that runs entirely in the browser. According to an article on 80 Level, it was created by DNEG Lighting Supervisor Anthony Cabula to help artists create custom IES light profiles and art-direct them without relying on the same presets. The tool uses the Chromium engine to power its 3D views, WebGL previews, and built-in path tracer, meaning there is no additional software to install.
+
+00:08:43.050 --> 00:08:57.000
+The whole package weighs less than 2 MB, which makes it incredibly easy to hand to artists who do not have a full DCC setup. It also doubles as a quick procedural reference when you need to test a lighting or texturing idea without opening a heavy project.
+
+00:08:57.700 --> 00:09:22.175
+The toolkit includes several specific modules. IES SHAPER lets you create custom light profiles with real-time visual feedback. ES LPE generates Light Path Expressions for RenderMan, Arnold, and Karma, so you do not have to dig through technical documentation. TEXTURE SHAPER offers a non-destructive workflow with more than 50 presets and animated patterns. NORMAL SHAPER handles normal map creation and conversion, though the plan is to merge it with the texture tool later.
+
+00:09:22.175 --> 00:09:46.150
+SHADING SHAPER is a nodal editor connected to a live texture workspace. It supports OBJ and FBX imports, allowing you to work directly on UVs and paint on surfaces. You can build complete materials and export them as USD, OSL, or MaterialX. There are specific export presets for Unreal Engine, Houdini, Katana, Maya, and Blender. The developer also mentions that PHOTO SHAPER is in development, using nodes instead of layers for 2D image editing.
+
+00:09:46.850 --> 00:10:08.675
+Since it runs in the browser, this could be a handy prop pipeline helper. Picture using the texture generator to quickly block out a material look before committing to a full scan. Or, you could use the shading editor to test a node setup on a simple imported mesh and export the result as MaterialX for your engine. It is not a full DCC replacement, but for quick iteration on lighting and surface details, it removes a lot of friction.
+
+00:10:08.675 --> 00:10:13.900
+If you are stuck on a specific light profile or need a quick normal map conversion, it is worth a look.
+
+00:10:14.600 --> 00:10:31.200
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+

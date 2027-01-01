@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:19.750
+Hey, welcome back to the Daily Tech Brief. It's Monday, 28 December. Today we are looking at a Claude Code skill that generates three.js animations from text, a new update to Open Maker that adds a bunch of MCP connectors, and a beta for blender-anything that finally handles cloth simulation properly. We will spend more time on these three later, so keep listening.
+
+00:00:20.450 --> 00:00:39.275
+First up, according to its GitHub page, a new skill for Claude Code turns a one-sentence brief into a three.js MP4. It skips AI video models entirely, meaning the animation is generated as three.js and shader code. This makes the result procedural and tweakable rather than a black-box render, with no Blender and no per-clip credits.
+
+00:00:39.275 --> 00:00:56.750
+For those not familiar, procedural animation means you are generating code that defines the motion, so you can tweak the parameters later instead of re-rolling a random seed. This is great for creating dynamic UI elements or background effects in games where you need consistent, lightweight assets that you can actually edit in your engine.
+
+00:00:57.450 --> 00:01:19.700
+Next, Open Maker is still climbing, having gone up from 69 stars on 26 December to 226 stars now. It is a free, open-source text-to-CAD tool for 3D printing that runs on your own Mac or Windows with Claude Code, Codex, or Cursor. Version 0.2.0 adds twenty new plugins, fourteen of which connect your AI to a program on your computer using MCP, specifically for Blender and Autodesk Fusion.
+
+00:01:19.700 --> 00:01:32.500
+Bent sheet metal is back as a text-to-CAD option. This is useful if you want to iterate on 3D printed props or tooling without leaving your coding environment, as it bridges the gap between AI generation and actual CAD software.
+
+00:01:33.200 --> 00:01:53.850
+Then there is blender-anything, which is also still climbing, up from 1724 stars on 21 December to 2667 stars. This agent skill films a place on your phone and brings it back into Blender at real size, measuring first and labelling its guesses. Version 0.1.1-beta, the second beta, simulates clothes so they fall into place instead of being modelled as static meshes.
+
+00:01:53.850 --> 00:02:08.975
+It also installs Python packages in a .venv inside your project and is tuned for Claude Opus. If you are doing location-based games or archviz, being able to capture a real space and have the cloth behave physically without manual rigging is a significant time saver for environment artists.
+
+00:02:09.675 --> 00:02:28.450
+Tencent has released Hy World 3, which builds editable 3D worlds from text or images. According to a comparison published by Tencent, the scenes come out walkable and editable, with a coding agent that can move individual objects around. It came out on top in their comparison and is the main competitor to ActionMeshV2 for image-to-3D work.
+
+00:02:28.450 --> 00:02:38.725
+This is interesting for level design, as it suggests a future where you can generate a base environment and then use an agent to rearrange assets procedurally, rather than just getting a static mesh.
+
+00:02:39.425 --> 00:02:57.475
+On the rendering side, Jim Morren has a tutorial on generating real curvature data with Geometry Nodes in Blender. He feeds this data to materials in both Eevee and Cycles. Because the setup reads directly from the mesh, the result stays consistent. Curvature is often faked with normals or baked maps, which can break when you deform a mesh.
+
+00:02:57.475 --> 00:03:06.975
+Getting real curvature from the geometry itself is great for creating materials that react to the shape of the object, like wear and tear on a car or the sheen on a curved surface.
+
+00:03:07.675 --> 00:03:26.075
+Finally, there is a 240-frame 1080p Cycles flythrough of a procedural Library of Alexandria. It is a Blender 5.2 reconstruction that ships with an interactive walkthrough and a detailed technical breakdown. It gives a concrete look at what Cycles in Blender 5.2 handles for a 240-frame 1080p output.
+
+00:03:26.075 --> 00:03:35.400
+If you are pushing the limits of procedural generation in Blender, this is a good benchmark to see how complex a scene you can build and still render in a reasonable time for a short animation.
+
+00:03:36.100 --> 00:03:52.150
+In brief, FDMfier is a free, open-source Blender add-on that gives models a 3D-printed look with actual geometry. Muse-Glimmer-1.5-30B has two GGUF builds trending for local runs, putting its reasoning and tool-use within reach of local llama.cpp setups.
+
+00:03:52.150 --> 00:04:04.000
+And there is a paper on a single native multimodal LLM that answers spatial questions about a video stream while recovering depth and camera pose, arguing that recovering geometry makes spatial understanding explicit.
+
+00:04:04.700 --> 00:04:08.450
+Okay, time to slow down and take a closer look at a couple of these.
+
+00:04:09.150 --> 00:04:29.250
+So, there is a new GitHub skill called 3D Animator Lite that turns a one sentence brief into a three.js MP4. It skips AI video models entirely. The animation is generated as three.js and shader code, so the result is procedural and tweakable rather than a black box render. According to its GitHub page, you do not need Blender, and there are no per clip credits.
+
+00:04:29.250 --> 00:04:52.225
+You just type a sentence, like a lighthouse in a storm, and the coding agent writes the code on your own computer. It produces a single shot, 6 to 10 seconds long, at 1920 x 1080, that loops forever. The source notes that a specific test clip took 9 minutes and 38 seconds to render on a MacBook with M4 Pro. Since it is code, you can change one line and only the affected parts are redrawn, which is a nice contrast to generating the whole thing again.
+
+00:04:52.225 --> 00:05:04.925
+It is aimed at people who want quick, stylized 3D scenes without the overhead of a full DCC workflow or the cost of video generation credits. The code is open, and you can even fly around the scenes live in your browser to inspect them.
+
+00:05:05.625 --> 00:05:29.275
+Open Maker just hit version 0.2.0, and according to its GitHub page, it’s still climbing with 226 stars. It’s a free, open-source text-to-CAD tool for 3D printing that runs locally on your Mac or Windows, using agents like Claude Code, Codex, or Cursor. The big news here is that this update adds twenty new plugins, fourteen of which are MCP connectors. That means you can link your AI directly to local programs like Blender or Autodesk Fusion.
+
+00:05:29.275 --> 00:05:48.725
+It’s essentially a local alternative to Claude’s 3D Builds, letting you generate parametric models with real STL, 3MF, and STEP files without sending data to a paid cloud service. Since it’s a beta, you might hit some rough edges, but the core idea is that your AI writes the design code, keeping dimensions as adjustable sliders rather than static meshes.
+
+00:05:49.425 --> 00:06:10.150
+So, how does this fit into a game dev workflow? Well, it’s built for physical manufacturing, not real-time rendering, so don’t expect a runtime asset pipeline. But the parametric nature is interesting. Picture using it for a prop pipeline where you need a specific, printable concept piece. You could describe a complex mechanical bracket, adjust the sliders until the geometry looks right, and export the STEP file.
+
+00:06:10.150 --> 00:06:30.975
+That gives you a precise CAD model to import into your DCC tool for retopology or visual effects. Another idea is for level blockout: use it to quickly generate structural elements or furniture with exact dimensions, then bring those into your engine as reference geometry. Since it runs locally, you’re not worried about IP leaking to a third-party server, which is a nice bonus for proprietary projects.
+
+00:06:30.975 --> 00:06:36.275
+Just remember, it’s a design tool, so you’ll still need to do the heavy lifting in your actual game engine.
+
+00:06:36.975 --> 00:06:58.275
+blender-anything v0.1.1-beta is still climbing, having grown from 1724 stars on 21 Dec to 2667 now, and it just dropped its second beta. According to its GitHub page, this update simulates clothes so they fall into place instead of being modelled as static meshes. It also installs Python packages in a .venv inside your project and is tuned for Claude Opus.
+
+00:06:58.275 --> 00:07:21.225
+The core idea is simple: you give your coding agent a phone video of a real place, and it works out where the camera was, measures the scene, and rebuilds it in Blender at real size. It matches the light and tells you exactly what it measured versus what it guessed, with errors listed in centimetres where applicable. It is an agent skill plus ordinary Python scripts that run on your computer, requiring Blender 5, ffmpeg, and Python 3.10 or newer.
+
+00:07:21.925 --> 00:07:42.675
+So how do you actually put this to work? Picture using it for a level blockout. You could film a real location, maybe a small office or a specific room, and hand it to the agent along with a known size, like a door height or a floor tile. The tool uses that to scale everything in metres. If you have a robot vacuum map, you can include that as a second opinion on the room's outline, which the source notes can help verify wall angles.
+
+00:07:42.675 --> 00:08:04.675
+For a VFX pass, you might use it to get a quick, editable geometry base for a set extension, since the output is ordinary geometry you can select, edit, and light again. Just remember, the agent sees the frames it looks at, so your provider's privacy terms apply to them. It is not a magic wand; you still need to film well, walking slowly and ensuring overlap, but it turns a messy video into a usable Blender scene without manual modelling.
+
+00:08:05.375 --> 00:08:21.975
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+

@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:18.875
+Hey, welcome back to the Daily Tech Brief. It's Tuesday, 29 December 2026. Today we are looking at a full open-weights video stack that runs locally, a new agent harness that turns scans into editable CAD, and a massive multimodal model quantized for your local rig. We will spend more time on these three in the closer look at the end, so stay with me.
+
+00:00:19.575 --> 00:00:43.450
+First up, Sand AI's MAGI-2 is trending on Hugging Face. According to its GitHub page, it is an open-weights video model in safetensors format that handles text-to-video, image-to-video, and audio generation. It runs on a mixture-of-experts architecture. For those who do not follow the video gen space closely, this is significant because it gives you a full stack you can pull into a local pipeline rather than renting it as an API. This is huge for pre-visualization.
+
+00:00:43.450 --> 00:00:57.100
+Picture using it to generate quick, low-fidelity animation loops for level design reviews or character motion tests without sending data to a cloud service. It keeps your proprietary assets on your own hardware, which is a big deal for IP protection.
+
+00:00:57.800 --> 00:01:21.850
+Next, there is a project called cadground. It is an open-source harness that gives AI agents a virtual drone plus tools to inspect, measure, and reconstruct real-world scans into editable CAD. The GitHub page describes it as a scan-to-asset path that skips the manual cleanup between scanning and a usable mesh. If you have ever tried to turn a photogrammetry scan into a clean, low-poly mesh for a game engine, you know how tedious that retopology step is. This tool aims to automate that.
+
+00:01:21.850 --> 00:01:36.575
+In gamedev, this could be a game changer for environment art. Imagine scanning a real-world location and having the agent hand you a clean, editable CAD file that you can then import into Blender or Unreal. It bridges the gap between raw scan data and production-ready assets.
+
+00:01:37.275 --> 00:02:00.250
+Third, NemoChonk-Nano 95B-A7B preview has landed as a GSQ-RCO GGUF. According to Hugging Face, this is a mixed-precision quant from ISTA-DASLab of a 95B-A7B mixture-of-experts preview. It brings a multimodal model within reach of local hardware. This is a big step up in parameters for local inference. If you are running ComfyUI or Ollama on an RTX 4090, this is worth a look.
+
+00:02:00.250 --> 00:02:19.825
+A 95B parameter model is usually out of reach for a single consumer card, but the MoE architecture and this specific quantization might make it feasible. You could use this for complex prompt engineering or image-to-text analysis in your local workflow. It is a strong option for anyone who wants high-capacity multimodal reasoning without the cloud dependency.
+
+00:02:20.525 --> 00:02:43.700
+Freefall v0.3.2 is still climbing, with star count up from 28127 on 18 Dec to 46273. The newest release, v0.3.2, is a safety fix. According to the release notes, a missing confirmation on some actions is restored, and Freefall asks first in a few more places. This is not a new feature drop, but a continuation of its growth. It is worth noting because it shows the project is maturing.
+
+00:02:43.700 --> 00:02:53.150
+For those using it in their pipelines, this update likely improves stability and safety. It is a good reminder that even popular tools need ongoing maintenance to stay reliable.
+
+00:02:53.850 --> 00:03:13.625
+Finally, there is a lot of discussion on Hacker News about Hinton wanting open weights banned. The thread has 253 packets and 342 comments. A call to ban open weights would ground every GGUF quant trending in this section. The models we are discussing today only exist because the weights stay open. This is a philosophical and practical issue for the community.
+
+00:03:13.625 --> 00:03:23.000
+If open weights are restricted, the local inference ecosystem we are building could be severely impacted. It is a topic worth watching, especially as regulatory pressures mount.
+
+00:03:23.700 --> 00:03:46.950
+In brief, The Decoder reports on a new benchmark called Senior SWE-bench. It hands 18 leading models only brief instructions on programming tasks instead of detailed hints. Even the top performer, Claude Fable 5, scores just 34.6 percent. More precise instructions raise the share of correct solutions by 24.6 percentage points on average. This highlights the gap between benchmark performance and real-world utility.
+
+00:03:46.950 --> 00:03:52.200
+It suggests that for coding tasks, the quality of the prompt matters as much as the model itself.
+
+00:03:52.900 --> 00:03:56.650
+Okay, time to slow down and take a closer look at a couple of these.
+
+00:03:57.350 --> 00:04:17.450
+Sand AI's MAGI-2 is trending on Hugging Face, and it’s a heavy hitter. According to its GitHub page, it’s an audio-video generation model with 482B parameters, though only about 27B are active per token. The big deal is that it generates video and sound in one pass. You can go from text to video, image to video, or even use reference media.
+
+00:04:17.450 --> 00:04:39.225
+It outputs 540p or 720p video at 25 or 12.5 fps, paired with stereo 44.1 kHz audio. The architecture uses a mixture-of-experts setup with 40 layers, where most layers have 256 experts per head, but only 8 are active per token. The weights are in bf16, and the whole transformer is about 965 GB.
+
+00:04:39.925 --> 00:05:01.125
+Now, here’s the catch. You need 8 GPUs with about 240 GB of memory each to run it. That means 80 GB or 141 GB cards won’t cut it. The license is strict too: non-commercial use is free, but any commercial use, even internal evaluation by a for-profit org, needs a separate written license. You also can’t use it to train other models without permission. So, who is this for?
+
+00:05:01.125 --> 00:05:24.550
+Probably studios or researchers with serious hardware who want a local pipeline rather than renting an API. For us, the audio-video sync is interesting. Picture using it for a VFX pass where you need consistent sound effects matching the visual action, or for a character workflow where you generate a short clip with dialogue and ambient noise in one go. Once this lands in a tool, it could streamline pre-visualization, but right now, it’s a serious resource commitment.
+
+00:05:25.250 --> 00:05:47.000
+There is a new open-source project called cadground that acts as a harness for 3D agents working with real-world scans. According to its GitHub page, it is a joint project by Optelos and Flatlogic designed to rebuild CAD from scans. The core idea is giving an AI agent a virtual drone to navigate captured sites, take measurements, and build editable geometry. It then checks that work against the original scan.
+
+00:05:47.000 --> 00:06:06.925
+This creates a path from raw scan data to a dimensioned floor plan without the usual manual cleanup. You can run it locally using Node.js 24, and it works offline with included demo scans like a roof inspection. The agent uses the Model Context Protocol to access tools for measuring and editing, allowing it to inspect results and refine its steps in the same scene.
+
+00:06:07.625 --> 00:06:28.150
+Who is this for? It targets users who need to convert scan data into usable CAD assets. The system requires a browser with working WebGL2, and you can connect your own MCP client or use built-in connections with your provider. One limitation is that connecting a remote model provider may send prompts and images to that provider, even if the project files stay on your local disk.
+
+00:06:28.150 --> 00:06:49.225
+If you see a WebGL context error, you need to adjust browser settings or rendering options. So how could you use this in game dev? Picture using it for a prop pipeline where you scan a real-world object and have the agent generate a base mesh for your engine. Or think about level blockout, where you scan a real location and use the agent to measure distances and create a rough CAD layout before you import it into your level editor.
+
+00:06:49.225 --> 00:06:54.225
+These are just ideas, but it fits well for turning messy scan data into structured geometry.
+
+00:06:54.925 --> 00:07:17.675
+Here is a look at the NemoChonk-Nano 95B-A7B preview, which just landed as a mixed-precision GSQ-RCO GGUF. According to its GitHub page, this is a quantization of a 95.2B parameter mixture-of-experts model with image input. It uses a hybrid architecture where 32 blocks mix tokens with a gated recurrent layer and 8 use sparse multi-query attention. The new part is the quantization method.
+
+00:07:17.675 --> 00:07:38.675
+GSQ handles accurate low-bit scalar quantization, while RCO assigns a separate quantization type to every tensor based on sensitivity. This non-uniform approach allocates precision according to per-tensor sensitivity under a total size budget. You get five builds ranging from IQ3_S at 3.25 bits per weight down to IQ2_XXS at 2.25 bits.
+
+00:07:38.675 --> 00:07:43.775
+The token embedding stays at BF16 and sits in system memory, so it takes no VRAM.
+
+00:07:44.475 --> 00:08:07.950
+The files are standard GGUF, so they work with llama.cpp. The largest build is 39.97 GB, while the smallest is 28.14 GB. You also need a vision projector and a draft model for speculative decoding, which are separate files. Since this is a preview, it is a direction to watch rather than a finished tool. For us, this matters because it brings a multimodal model with a 1M-token context window within reach of local hardware.
+
+00:08:07.950 --> 00:08:27.450
+Picture using this for a prop pipeline where you need to generate detailed descriptions from reference images without sending data to a cloud API. Or imagine a level blockout workflow where you feed in screenshots of existing environments to generate architectural notes. These are ideas, but the local inference aspect makes it interesting for private game development workflows.
+
+00:08:28.150 --> 00:08:44.750
+That's the Daily Tech Brief. This bulletin is made for personal use and generated with AI from public sources: the script is written by a language model and read by a synthetic voice. It can contain mistakes, so check the links in the episode notes. If you find it useful, you're welcome to listen and subscribe.
+
